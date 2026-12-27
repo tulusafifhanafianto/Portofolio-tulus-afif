@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tulus Afif Hanafianto | Industrial Automation &amp; Electrical Engineering</title>
+    <meta name="description" content="Portofolio karier Tulus Afif Hanafianto - S1 Teknik Elektro Universitas Teknologi Ronggolawe. Fokus pada Industrial Automation, PLC Control Systems, MCC, dan Electrical Engineering untuk industri Oil &amp; Gas.">
+
+    <!-- Google Fonts: Inter (Utama) & JetBrains Mono (Nuansa Teknis HMI/PLC) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        /* Konfigurasi Palet Warna Dark Industrial Theme (Nyaman & Tidak Silau) */
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepSlate: '#0F172A',     // Latar belakang utama
+                        darkCard: '#1E293B',      // Warna kartu proyek & panel
+                        softWhite: '#F1F5F9',     // Teks utama lembut
+                        lightGray: '#94A3B8',     // Teks sekunder
+                        electricCyan: '#06B6D4',  // Aksen utama Teknik Elektro
+                        amberSignal: '#F59E0B',   // Aksen indikator status/peringatan
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- CSS Khusus: Pola Grid Blueprint, Animasi HMI, Scroll Reveal, dan Scrollbar Halus -->
+    <style>
+        :root {
+            color-scheme: dark;
+        }
+
+        body {
+            background-color: #0F172A;
+            color: #F1F5F9;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Pola Grid Teknik / Blueprint Kelistrikan Halus pada Hero */
+        .blueprint-grid {
+            background-image:
+                linear-gradient(to right, rgba(6, 182, 212, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(6, 182, 212, 0.06) 1px, transparent 1px),
+                linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+            background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+        }
+
+        /* Animasi LED Hijau HMI/PLC Berkedip Halus */
+        @keyframes hmiPulse {
+            0%, 100% {
+                opacity: 1;
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+            }
+            50% {
+                opacity: 0.72;
+                box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+            }
+        }
+        .hmi-led-blink {
+            animation: hmiPulse 2.2s ease-in-out infinite;
+        }
+
+        /* Animasi LED Amber/Merah Berkedip saat Peringatan Interlock Aktif */
+        @keyframes ledAmberFlash {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.92); }
+        }
+        .led-amber-flash {
+            animation: ledAmberFlash 0.65s ease-in-out infinite;
+        }
+
+        /* Animasi Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animasi Filter Kartu Proyek */
+        @keyframes cardFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .card-animate-in {
+            animation: cardFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Animasi Tab Panel Keahlian */
+        @keyframes panelFade {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .tab-panel-animate {
+            animation: panelFade 0.32s ease-out forwards;
+        }
+
+        /* Custom Scrollbar Halus (Dark Industrial) */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F172A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06B6D4;
+        }
+
+        /* Transisi Modal Overlay */
+        #project-modal {
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+        #project-modal.modal-open #modal-content {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+        #modal-content {
+            transform: translateY(18px) scale(0.97);
+            opacity: 0;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        }
+
+        /* Pastikan gambar tidak memicu overflow */
+        img {
+            max-width: 100%;
+        }
+
+        /* Efek hover halus pada kartu proyek */
+        .industrial-card {
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .industrial-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(6, 182, 212, 0.55);
+            box-shadow: 0 18px 40px -15px rgba(6, 182, 212, 0.16);
+        }
+
+        /* Mask radial pada latar grid Hero agar menyatu halus ke latar belakang */
+        .blueprint-mask {
+            mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, black 35%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, black 35%, transparent 100%);
+        }
+    </style>
+</head>
+<body class="bg-deepSlate text-softWhite antialiased selection:bg-electricCyan/30 selection:text-softWhite">
+
+    <!-- ==================== NAVIGASI STICKY (GLASSMORPHISM GELAP) ==================== -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-deepSlate/75 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo / Brand -->
+                <a href="#beranda" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-darkCard border border-slate-700/80 group-hover:border-electricCyan/70 flex items-center justify-center shadow-lg transition-colors">
+                        <!-- Ikon Skema Listrik Minimalis SVG -->
+                        <svg class="w-5 h-5 text-electricCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block font-bold text-softWhite tracking-tight text-sm sm:text-base group-hover:text-electricCyan transition-colors">
+                            Tulus Afif<span class="text-electricCyan">.</span>
+                        </span>
+                        <span class="block font-mono text-[10px] sm:text-[11px] text-lightGray tracking-wider uppercase">
+                            EE &bull; Automation
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Navigasi Utama">
+                    <a href="#beranda" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-electricCyan bg-slate-800/70 hover:text-softWhite hover:bg-slate-800/60 transition-colors">Beranda</a>
+                    <a href="#proyek" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-lightGray hover:text-softWhite hover:bg-slate-800/60 transition-colors">Proyek</a>
+                    <a href="#keahlian" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-lightGray hover:text-softWhite hover:bg-slate-800/60 transition-colors">Keahlian</a>
+                    <a href="#pengalaman" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-lightGray hover:text-softWhite hover:bg-slate-800/60 transition-colors">Pengalaman</a>
+                    <a href="#kontak" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-lightGray hover:text-softWhite hover:bg-slate-800/60 transition-colors">Kontak</a>
+                </nav>
+
+                <!-- Tombol Unduh CV & Hamburger Mobile -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Simpan file CV.pdf di folder root yang sama dengan index.html -->
+                    <a href="CV.pdf" download="CV_Tulus_Afif_Hanafianto.pdf"
+                       class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-electricCyan/10 hover:bg-electricCyan text-electricCyan hover:text-deepSlate border border-electricCyan/40 font-semibold text-xs lg:text-sm transition-all duration-200 shadow-sm">
+                        <i data-lucide="file-down" class="w-4 h-4"></i>
+                        <span>Unduh CV (PDF)</span>
+                    </a>
+
+                    <button id="mobile-menu-btn" type="button" aria-label="Buka Menu Navigasi" aria-expanded="false" aria-controls="mobile-menu"
+                            class="md:hidden p-2.5 rounded-xl bg-darkCard border border-slate-700 text-softWhite hover:border-electricCyan/60 transition-colors">
+                        <i data-lucide="menu" id="menu-icon-open" class="w-5 h-5"></i>
+                        <i data-lucide="x" id="menu-icon-close" class="w-5 h-5 hidden"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile Responsif -->
+        <div id="mobile-menu" class="hidden md:hidden bg-deepSlate/95 backdrop-blur-xl border-b border-slate-800 px-4 pt-2 pb-5 shadow-2xl">
+            <div class="flex flex-col space-y-1">
+                <a href="#beranda" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-softWhite hover:bg-darkCard hover:text-electricCyan transition-colors">Beranda</a>
+                <a href="#proyek" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-softWhite hover:bg-darkCard hover:text-electricCyan transition-colors">Proyek</a>
+                <a href="#keahlian" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-softWhite hover:bg-darkCard hover:text-electricCyan transition-colors">Keahlian</a>
+                <a href="#pengalaman" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-softWhite hover:bg-darkCard hover:text-electricCyan transition-colors">Pengalaman</a>
+                <a href="#kontak" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-softWhite hover:bg-darkCard hover:text-electricCyan transition-colors">Kontak</a>
+                <div class="pt-3 mt-2 border-t border-slate-800">
+                    <a href="CV.pdf" download="CV_Tulus_Afif_Hanafianto.pdf"
+                       class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-electricCyan text-deepSlate font-semibold text-sm hover:bg-cyan-400 transition-colors">
+                        <i data-lucide="file-down" class="w-4 h-4"></i>
+                        <span>Unduh CV (PDF)</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 1. BERANDA (HERO & PANEL HMI MINI) ==================== -->
+        <section id="beranda" class="relative pt-28 pb-14 sm:pt-36 sm:pb-20 overflow-hidden">
+            <!-- Latar Belakang Grid Blueprint Teknik (Opasitas Rendah) -->
+            <div class="absolute inset-0 blueprint-grid blueprint-mask pointer-events-none" aria-hidden="true"></div>
+            <div class="absolute -top-24 left-1/4 w-72 h-72 sm:w-96 sm:h-96 bg-electricCyan/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+            <div class="absolute bottom-0 right-1/4 w-64 h-64 bg-amberSignal/5 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                    <!-- Kolom Kiri: Identitas, Fokus Karier & Tombol Aksi -->
+                    <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                        <!-- Indikator Status Bergaya HMI/PLC -->
+                        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-darkCard/90 border border-slate-700/80 shadow-lg max-w-full">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 hmi-led-blink shrink-0"></span>
+                            <span class="text-[11px] sm:text-xs font-medium text-softWhite/90 leading-snug">
+                                Open to Industrial Automation &amp; Electrical Engineering Opportunities
+                            </span>
+                        </div>
+
+                        <div class="space-y-3">
+                            <p class="font-mono text-xs sm:text-sm text-electricCyan tracking-widest uppercase">
+                                // Industrial Automation &bull; PLC &bull; Oil &amp; Gas
+                            </p>
+                            <h1 class="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-softWhite leading-[1.1]">
+                                Tulus Afif<br class="hidden sm:inline">
+                                <span class="text-transparent bg-clip-text bg-gradient-to-r from-softWhite via-cyan-100 to-electricCyan">Hanafianto</span>
+                            </h1>
+                            <p class="text-sm sm:text-lg text-lightGray max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                                Mahasiswa <strong class="text-softWhite font-semibold">S1 Teknik Elektro</strong> dari Universitas Teknologi Ronggolawe dengan fokus pada
+                                <span class="text-electricCyan font-medium">Industrial Automation</span>,
+                                <span class="text-electricCyan font-medium">PLC Control Systems</span>, distribusi daya
+                                <span class="text-amberSignal font-medium">Motor Control Center (MCC)</span>, serta keandalan sistem kelistrikan untuk industri Oil &amp; Gas.
+                            </p>
+                        </div>
+
+                        <!-- Chip Pendidikan & Lokasi -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 text-xs">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-darkCard/80 border border-slate-700/80 text-lightGray">
+                                <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-electricCyan"></i>
+                                Universitas Teknologi Ronggolawe
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-darkCard/80 border border-slate-700/80 text-lightGray">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amberSignal"></i>
+                                Blora, Indonesia
+                            </span>
+                        </div>
+
+                        <!-- Tombol Aksi Utama -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                            <a href="#proyek"
+                               class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-electricCyan hover:bg-cyan-400 text-deepSlate font-bold text-sm transition-all duration-200 shadow-lg shadow-electricCyan/20">
+                                <i data-lucide="cpu" class="w-4 h-4"></i>
+                                <span>Lihat Proyek</span>
+                            </a>
+                            <a href="CV.pdf" download="CV_Tulus_Afif_Hanafianto.pdf"
+                               class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-darkCard hover:bg-slate-700/80 text-softWhite border border-slate-600/80 hover:border-electricCyan/60 font-semibold text-sm transition-all duration-200">
+                                <i data-lucide="file-down" class="w-4 h-4 text-electricCyan"></i>
+                                <span>Unduh CV (PDF)</span>
+                            </a>
+                            <a href="#kontak"
+                               class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-transparent hover:bg-darkCard text-lightGray hover:text-softWhite border border-slate-700/80 font-medium text-sm transition-all duration-200">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>Kontak</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Kartu Profil & Panel Demo HMI/PLC Interaktif -->
+                    <div class="lg:col-span-5 space-y-4 w-full max-w-md mx-auto lg:max-w-none">
+                        <!-- Kartu Profil & Pendidikan Ringkas -->
+                        <div class="rounded-2xl bg-darkCard/95 border border-slate-700/80 p-5 shadow-xl flex items-center gap-4">
+                            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-slate-900 border border-electricCyan/35 overflow-hidden shrink-0 flex items-center justify-center">
+                                <!-- Ganti src="assets/foto-profil.jpg" dengan foto asli Anda -->
+                                <img src="assets/foto-profil.jpg"
+                                     alt="Foto Profil Tulus Afif Hanafianto"
+                                     class="w-full h-full object-cover"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="hidden w-full h-full flex-col items-center justify-center bg-gradient-to-br from-slate-800 to-slate-900 text-electricCyan">
+                                    <span class="font-mono font-bold text-2xl tracking-tight">TAH</span>
+                                    <span class="font-mono text-[9px] text-lightGray uppercase tracking-widest mt-0.5">EE &bull; UTR</span>
+                                </div>
+                            </div>
+                            <div class="min-w-0 space-y-1">
+                                <span class="font-mono text-[10px] text-amberSignal uppercase tracking-wider">Profil Teknisi</span>
+                                <h2 class="text-base sm:text-lg font-bold text-softWhite truncate">Tulus Afif Hanafianto</h2>
+                                <p class="text-xs text-lightGray leading-snug">S1 Teknik Elektro &mdash; Universitas Teknologi Ronggolawe</p>
+                                <p class="font-mono text-[10px] text-electricCyan pt-0.5">PLC &bull; MCC &bull; Power Systems</p>
+                            </div>
+                        </div>
+
+                        <!-- Panel Simulasi HMI/PLC Mini: Interlock Forward-Reverse & Star-Delta -->
+                        <div class="rounded-2xl bg-darkCard/95 border border-slate-700/80 overflow-hidden shadow-2xl">
+                            <div class="px-4 py-3 bg-slate-900/90 border-b border-slate-700/80 flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 hmi-led-blink shrink-0"></span>
+                                    <span class="font-mono text-[11px] font-semibold text-softWhite truncate">PLC HMI &bull; CP1E-E40DR-A</span>
+                                </div>
+                                <span id="sim-phase-badge" class="font-mono text-[10px] px-2.5 py-1 rounded-md bg-slate-800 text-lightGray border border-slate-700 shrink-0">
+                                    MODE: IDLE
+                                </span>
+                            </div>
+
+                            <div class="p-4 sm:p-5 space-y-4">
+                                <!-- Indikator LED Status -->
+                                <div class="grid grid-cols-3 gap-2.5 text-center">
+                                    <div class="rounded-xl bg-deepSlate border border-slate-700/70 py-3 px-2">
+                                        <div id="led-fwd" class="w-3.5 h-3.5 rounded-full mx-auto mb-1.5 transition-all bg-slate-700"></div>
+                                        <span class="font-mono text-[10px] text-lightGray font-semibold">KM FWD</span>
+                                    </div>
+                                    <div class="rounded-xl bg-deepSlate border border-slate-700/70 py-3 px-2">
+                                        <div id="led-rev" class="w-3.5 h-3.5 rounded-full mx-auto mb-1.5 transition-all bg-slate-700"></div>
+                                        <span class="font-mono text-[10px] text-lightGray font-semibold">KM REV</span>
+                                    </div>
+                                    <div class="rounded-xl bg-deepSlate border border-slate-700/70 py-3 px-2">
+                                        <div id="led-interlock" class="w-3.5 h-3.5 rounded-full mx-auto mb-1.5 transition-all bg-slate-700"></div>
+                                        <span class="font-mono text-[10px] text-lightGray font-semibold">INTERLOCK</span>
+                                    </div>
+                                </div>
+
+                                <!-- Teks Log Status Simulasi -->
+                                <div class="rounded-xl bg-slate-950/90 border border-slate-800 px-3.5 py-2.5 min-h-[3.25rem] flex items-center">
+                                    <p id="sim-status-text" class="font-mono text-[11px] text-electricCyan leading-relaxed">
+                                        Motor berhenti aman. Silakan pilih arah FWD atau REV.
+                                    </p>
+                                </div>
+
+                                <!-- Tombol Kendali Simulasi -->
+                                <div class="grid grid-cols-3 gap-2.5">
+                                    <button type="button" id="btn-sim-fwd"
+                                            class="py-2.5 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-deepSlate border border-emerald-500/40 font-mono text-xs font-bold transition-all active:scale-95">
+                                        FWD
+                                    </button>
+                                    <button type="button" id="btn-sim-stop"
+                                            class="py-2.5 px-3 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-300 hover:text-white border border-rose-500/40 font-mono text-xs font-bold transition-all active:scale-95">
+                                        STOP
+                                    </button>
+                                    <button type="button" id="btn-sim-rev"
+                                            class="py-2.5 px-3 rounded-xl bg-amberSignal/15 hover:bg-amberSignal text-amberSignal hover:text-deepSlate border border-amberSignal/40 font-mono text-xs font-bold transition-all active:scale-95">
+                                        REV
+                                    </button>
+                                </div>
+                                <p class="font-mono text-[10px] text-lightGray/75 text-center">
+                                    Demo logika pengaman interlock Forward-Reverse &amp; pengasutan Star-Delta (2 dtk)
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STRIP RINGKASAN KOMPETENSI ==================== -->
+        <section aria-label="Ringkasan Kompetensi" class="border-y border-slate-800/80 bg-slate-900/50 py-6 sm:py-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                    <div class="rounded-2xl bg-darkCard/60 border border-slate-800 p-4 flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-electricCyan/10 border border-electricCyan/30 flex items-center justify-center shrink-0">
+                            <i data-lucide="cpu" class="w-5 h-5 text-electricCyan"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="font-mono text-sm sm:text-base font-bold text-softWhite truncate">PLC Omron</p>
+                            <p class="text-[11px] sm:text-xs text-lightGray truncate">CP1E-E40DR-A &amp; Ladder</p>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl bg-darkCard/60 border border-slate-800 p-4 flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-amberSignal/10 border border-amberSignal/30 flex items-center justify-center shrink-0">
+                            <i data-lucide="layers" class="w-5 h-5 text-amberSignal"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="font-mono text-sm sm:text-base font-bold text-softWhite truncate">5 Proyek</p>
+                            <p class="text-[11px] sm:text-xs text-lightGray truncate">Otomasi, MCC &amp; Riset</p>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl bg-darkCard/60 border border-slate-800 p-4 flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                            <i data-lucide="factory" class="w-5 h-5 text-emerald-400"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="font-mono text-sm sm:text-base font-bold text-softWhite truncate">Oil &amp; Gas</p>
+                            <p class="text-[11px] sm:text-xs text-lightGray truncate">Kajian Panel MCC &amp; Proteksi</p>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl bg-darkCard/60 border border-slate-800 p-4 flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-electricCyan/10 border border-electricCyan/30 flex items-center justify-center shrink-0">
+                            <i data-lucide="file-text" class="w-5 h-5 text-electricCyan"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="font-mono text-sm sm:text-base font-bold text-softWhite truncate">Karya Ilmiah</p>
+                            <p class="text-[11px] sm:text-xs text-lightGray truncate">Interlock PLC &amp; MPPT</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. PROYEK & KARYA ILMIAH ==================== -->
+        <section id="proyek" class="py-20 sm:py-24 scroll-mt-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="space-y-2 max-w-2xl mb-8 reveal">
+                    <p class="font-mono text-xs text-electricCyan uppercase tracking-widest">
+                        01 // Portofolio &amp; Karya Ilmiah
+                    </p>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-softWhite tracking-tight">
+                        Proyek &amp; Studi Kasus Teknis
+                    </h2>
+                    <p class="text-sm sm:text-base text-lightGray leading-relaxed">
+                        Kumpulan perancangan kendali industri, kajian MCC migas, simulasi elektronika daya, dan riset sistem tertanam. Klik kartu untuk melihat detail studi kasus lengkap.
+                    </p>
+                </div>
+
+                <!-- Baris Filter Kategori Proyek & Counter -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 reveal">
+                    <div class="flex flex-wrap items-center gap-2 sm:gap-3" role="tablist" aria-label="Filter Kategori Proyek">
+                        <button type="button" data-filter="all"
+                                class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-200 bg-electricCyan text-deepSlate border-electricCyan shadow-md shadow-electricCyan/15">
+                            Semua
+                        </button>
+                        <button type="button" data-filter="plc"
+                                class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-200 bg-darkCard text-lightGray border-slate-700/80 hover:border-electricCyan/50 hover:text-softWhite">
+                            PLC &amp; Otomasi
+                        </button>
+                        <button type="button" data-filter="power"
+                                class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-200 bg-darkCard text-lightGray border-slate-700/80 hover:border-electricCyan/50 hover:text-softWhite">
+                            Sistem Tenaga &amp; MCC
+                        </button>
+                        <button type="button" data-filter="embedded"
+                                class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-200 bg-darkCard text-lightGray border-slate-700/80 hover:border-electricCyan/50 hover:text-softWhite">
+                            Embedded &amp; Riset
+                        </button>
+                    </div>
+                    <span id="project-count" class="font-mono text-xs text-lightGray shrink-0">
+                        Menampilkan 5 dari 5 proyek
+                    </span>
+                </div>
+
+                <!-- Grid Kartu Proyek (Diisi dinamis oleh JavaScript) -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. KEAHLIAN TEKNIS ==================== -->
+        <section id="keahlian" class="py-20 sm:py-24 bg-slate-900/45 border-y border-slate-800/80 scroll-mt-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="space-y-2 max-w-2xl mb-10 reveal">
+                    <p class="font-mono text-xs text-electricCyan uppercase tracking-widest">
+                        02 // Kompetensi Teknis
+                    </p>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-softWhite tracking-tight">
+                        Keahlian &amp; Perangkat Rekayasa
+                    </h2>
+                    <p class="text-sm sm:text-base text-lightGray leading-relaxed">
+                        Klik atau arahkan kursor pada tab di bawah untuk menelusuri perangkat keras, software simulasi, dan dokumentasi teknik.
+                    </p>
+                </div>
+
+                <!-- Navigasi Tab Keahlian -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-8 reveal" role="tablist" aria-label="Kategori Keahlian Teknis">
+                    <button type="button" role="tab" aria-selected="true" data-skill-tab="automation"
+                            class="skill-tab-btn group text-left p-4 rounded-2xl border transition-all duration-200 bg-darkCard border-electricCyan shadow-lg shadow-electricCyan/10">
+                        <div class="flex items-center gap-3">
+                            <div class="tab-icon-box w-10 h-10 rounded-xl bg-electricCyan/15 border border-electricCyan/40 flex items-center justify-center shrink-0 transition-colors">
+                                <i data-lucide="cpu" class="w-4 h-4 text-electricCyan"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm sm:text-base font-bold text-softWhite">Otomasi &amp; Kontrol Industri</h3>
+                                <p class="text-xs text-lightGray mt-0.5">PLC Omron, Wiring Daya &amp; Panel</p>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button type="button" role="tab" aria-selected="false" data-skill-tab="power"
+                            class="skill-tab-btn group text-left p-4 rounded-2xl border transition-all duration-200 bg-darkCard/60 border-slate-700/80 hover:border-electricCyan/60 hover:bg-darkCard">
+                        <div class="flex items-center gap-3">
+                            <div class="tab-icon-box w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0 transition-colors group-hover:border-electricCyan/40">
+                                <i data-lucide="zap" class="w-4 h-4 text-lightGray group-hover:text-electricCyan"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm sm:text-base font-bold text-softWhite">Simulasi &amp; Sistem Tenaga</h3>
+                                <p class="text-xs text-lightGray mt-0.5">PSIM, MCC &amp; Proteksi Tenaga</p>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button type="button" role="tab" aria-selected="false" data-skill-tab="embedded"
+                            class="skill-tab-btn group text-left p-4 rounded-2xl border transition-all duration-200 bg-darkCard/60 border-slate-700/80 hover:border-electricCyan/60 hover:bg-darkCard">
+                        <div class="flex items-center gap-3">
+                            <div class="tab-icon-box w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0 transition-colors group-hover:border-electricCyan/40">
+                                <i data-lucide="microchip" class="w-4 h-4 text-lightGray group-hover:text-electricCyan"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm sm:text-base font-bold text-softWhite">Mikrokontroler &amp; Dokumentasi</h3>
+                                <p class="text-xs text-lightGray mt-0.5">ESP8266MOD, OLED &amp; Mendeley</p>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Konten Panel Tab Keahlian (Diisi dinamis oleh JavaScript) -->
+                <div id="skills-panel" class="rounded-2xl bg-darkCard/90 border border-slate-700/80 p-5 sm:p-8 shadow-xl reveal"></div>
+
+                <!-- Strip Stack Utama -->
+                <div class="mt-8 rounded-2xl bg-deepSlate/80 border border-slate-800 p-5 sm:p-6 reveal">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                        <span class="font-mono text-[11px] uppercase tracking-widest text-amberSignal shrink-0">
+                            Stack Utama //
+                        </span>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-darkCard border border-slate-700/80 font-mono text-[11px] text-softWhite">PLC Omron CP1E-E40DR-A</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-darkCard border border-slate-700/80 font-mono text-[11px] text-softWhite">CX-Programmer</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-darkCard border border-slate-700/80 font-mono text-[11px] text-softWhite">CADe_SIMU</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-darkCard border border-slate-700/80 font-mono text-[11px] text-softWhite">PSIM</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-darkCard border border-slate-700/80 font-mono text-[11px] text-softWhite">Schneider Contactor &amp; TOR</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-darkCard border border-slate-700/80 font-mono text-[11px] text-softWhite">Motor Induksi 3 Fasa</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-darkCard border border-slate-700/80 font-mono text-[11px] text-softWhite">ESP8266MOD</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-darkCard border border-slate-700/80 font-mono text-[11px] text-softWhite">Mendeley</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. PENGALAMAN SEMINAR & KEPEMIMPINAN ==================== -->
+        <section id="pengalaman" class="py-20 sm:py-24 scroll-mt-16">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="space-y-2 mb-10 reveal">
+                    <p class="font-mono text-xs text-electricCyan uppercase tracking-widest">
+                        03 // Rekam Jejak &amp; Kepemimpinan
+                    </p>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-softWhite tracking-tight">
+                        Pengalaman Seminar Industri &amp; Organisasi
+                    </h2>
+                    <p class="text-sm sm:text-base text-lightGray leading-relaxed">
+                        Keterlibatan dalam forum industri hulu migas, kegiatan kepanitiaan, serta tata kelola organisasi kemahasiswaan.
+                    </p>
+                </div>
+
+                <!-- Timeline Pengalaman -->
+                <div class="relative pl-7 sm:pl-9 space-y-6 reveal before:content-[''] before:absolute before:left-[11px] sm:before:left-[13px] before:top-2 before:bottom-2 before:w-px before:bg-slate-700/90">
+                    <!-- Pengalaman 1: NGOBRAS Hulu Migas -->
+                    <article class="relative rounded-2xl bg-darkCard border border-slate-700/80 hover:border-electricCyan/50 transition-colors p-5 sm:p-6">
+                        <span class="absolute -left-[25px] sm:-left-[29px] top-6 w-4 h-4 rounded-full bg-deepSlate border-2 border-amberSignal shadow-[0_0_0_4px_rgba(245,158,11,0.15)]"></span>
+                        <span class="font-mono text-[10px] px-2.5 py-1 rounded-md bg-amberSignal/10 text-amberSignal border border-amberSignal/30 uppercase tracking-wider font-semibold">
+                            Seminar Industri Migas
+                        </span>
+                        <h3 class="text-base sm:text-lg font-bold text-softWhite mt-3">
+                            Peserta NGOBRAS (Ngobrol Asik Hulu Migas)
+                        </h3>
+                        <p class="text-xs sm:text-sm font-medium text-electricCyan mt-0.5">
+                            Dyandra Convention Center, Surabaya
+                        </p>
+                        <p class="text-sm text-lightGray mt-3 leading-relaxed">
+                            Memperluas wawasan operasional, budaya keselamatan kerja (K3/HSE), tantangan teknologi, serta kebutuhan kompetensi insinyur Teknik Elektro dan Otomasi di sektor industri hulu minyak dan gas bumi nasional.
+                        </p>
+                    </article>
+
+                    <!-- Pengalaman 2: MC & Panitia LKMM -->
+                    <article class="relative rounded-2xl bg-darkCard border border-slate-700/80 hover:border-electricCyan/50 transition-colors p-5 sm:p-6">
+                        <span class="absolute -left-[25px] sm:-left-[29px] top-6 w-4 h-4 rounded-full bg-deepSlate border-2 border-electricCyan shadow-[0_0_0_4px_rgba(6,182,212,0.15)]"></span>
+                        <span class="font-mono text-[10px] px-2.5 py-1 rounded-md bg-electricCyan/10 text-electricCyan border border-electricCyan/30 uppercase tracking-wider font-semibold">
+                            Kepanitiaan &amp; Komunikasi
+                        </span>
+                        <h3 class="text-base sm:text-lg font-bold text-softWhite mt-3">
+                            Master of Ceremonies (MC) &amp; Panitia Pelaksana LKMM Tingkat Pra-Dasar
+                        </h3>
+                        <p class="text-xs sm:text-sm font-medium text-electricCyan mt-0.5">
+                            Program Studi Teknik Elektro, Universitas Teknologi Ronggolawe
+                        </p>
+                        <p class="text-sm text-lightGray mt-3 leading-relaxed">
+                            Memandu jalannya acara resmi Latihan Keterampilan Manajemen Mahasiswa (LKMM) tingkat Pra-Dasar secara terstruktur, sekaligus berkoordinasi lintas divisi guna memastikan seluruh rangkaian kegiatan berjalan tertib dan tepat waktu.
+                        </p>
+                    </article>
+
+                    <!-- Pengalaman 3: Ormawa & Mubes -->
+                    <article class="relative rounded-2xl bg-darkCard border border-slate-700/80 hover:border-electricCyan/50 transition-colors p-5 sm:p-6">
+                        <span class="absolute -left-[25px] sm:-left-[29px] top-6 w-4 h-4 rounded-full bg-deepSlate border-2 border-emerald-400 shadow-[0_0_0_4px_rgba(16,185,129,0.15)]"></span>
+                        <span class="font-mono text-[10px] px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 uppercase tracking-wider font-semibold">
+                            Tata Kelola &amp; Kepemimpinan
+                        </span>
+                        <h3 class="text-base sm:text-lg font-bold text-softWhite mt-3">
+                            Tata Kelola Organisasi Kemahasiswaan (Ormawa) &amp; Musyawarah Besar (Mubes)
+                        </h3>
+                        <p class="text-xs sm:text-sm font-medium text-electricCyan mt-0.5">
+                            Lingkungan Kampus Universitas Teknologi Ronggolawe
+                        </p>
+                        <p class="text-sm text-lightGray mt-3 leading-relaxed">
+                            Aktif berkontribusi dalam tata kelola organisasi mahasiswa serta mekanisme persidangan Musyawarah Besar (Mubes), mengasah kemampuan musyawarah, pengambilan keputusan berbasis regulasi, dan kerja sama tim.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. KONTAK ==================== -->
+        <section id="kontak" class="py-20 sm:py-24 bg-slate-900/45 border-t border-slate-800/80 scroll-mt-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+                <div class="rounded-3xl bg-darkCard/90 border border-slate-700/80 overflow-hidden shadow-2xl">
+                    <div class="grid grid-cols-1 lg:grid-cols-12">
+                        <!-- Kolom Kiri: Info Profil & Kesiapan Karier -->
+                        <div class="lg:col-span-5 p-6 sm:p-8 lg:p-10 bg-slate-900/70 border-b lg:border-b-0 lg:border-r border-slate-700/80 flex flex-col justify-between gap-6">
+                            <div class="space-y-4">
+                                <p class="font-mono text-xs text-electricCyan uppercase tracking-widest">
+                                    04 // Hubungi Saya
+                                </p>
+                                <h2 class="text-2xl sm:text-3xl font-bold text-softWhite tracking-tight leading-tight">
+                                    Siap Berkolaborasi &amp; Berkontribusi di Industri
+                                </h2>
+                                <p class="text-sm text-lightGray leading-relaxed">
+                                    Terbuka untuk peluang karier, magang/pelatihan industri, diskusi teknis PLC &amp; sistem tenaga, maupun kolaborasi riset di bidang Teknik Elektro dan Otomasi Industri.
+                                </p>
+                            </div>
+
+                            <div class="space-y-3 pt-4 border-t border-slate-700/70 text-xs sm:text-sm">
+                                <div class="flex items-start gap-3">
+                                    <i data-lucide="graduation-cap" class="w-4 h-4 text-electricCyan shrink-0 mt-0.5"></i>
+                                    <span class="text-lightGray"><strong class="text-softWhite font-medium">S1 Teknik Elektro</strong> &mdash; Universitas Teknologi Ronggolawe</span>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <i data-lucide="briefcase" class="w-4 h-4 text-amberSignal shrink-0 mt-0.5"></i>
+                                    <span class="text-lightGray">Fokus: Industrial Automation, PLC &amp; Electrical (Oil &amp; Gas)</span>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <i data-lucide="map-pin" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                                    <span class="text-lightGray">Blora, Jawa Tengah &bull; Terbuka untuk relokasi</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kolom Kanan: Kartu Tautan Kontak -->
+                        <div class="lg:col-span-7 p-6 sm:p-8 lg:p-10 space-y-4">
+                            <!-- Email (Ganti alamat email di href dan teks) -->
+                            <div class="rounded-2xl bg-deepSlate/90 border border-slate-700/80 hover:border-electricCyan/60 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all">
+                                <div class="flex items-center gap-4 min-w-0">
+                                    <div class="w-11 h-11 rounded-xl bg-electricCyan/10 border border-electricCyan/30 flex items-center justify-center shrink-0">
+                                        <i data-lucide="mail" class="w-5 h-5 text-electricCyan"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="font-mono text-[10px] uppercase tracking-wider text-lightGray">Email</p>
+                                        <p id="contact-email-text" class="text-sm font-semibold text-softWhite mt-0.5 break-all">
+                                            tulus.afif@email.com
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <a href="mailto:tulus.afif@email.com?subject=Peluang%20Karier%20/%20Kolaborasi%20Teknik%20Elektro"
+                                       class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-electricCyan hover:bg-cyan-400 text-deepSlate font-bold text-xs transition-colors">
+                                        <span>Kirim Email</span>
+                                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                    <button type="button" id="copy-email-btn" title="Salin alamat email" aria-label="Salin alamat email"
+                                            class="p-2.5 rounded-xl bg-darkCard hover:bg-slate-700 border border-slate-600 text-lightGray hover:text-softWhite transition-colors">
+                                        <i data-lucide="copy" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- WhatsApp (Ganti nomor 6281234567890 dengan nomor Anda) -->
+                            <div class="rounded-2xl bg-deepSlate/90 border border-slate-700/80 hover:border-emerald-500/60 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all">
+                                <div class="flex items-center gap-4 min-w-0">
+                                    <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                                        <i data-lucide="message-circle" class="w-5 h-5 text-emerald-400"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="font-mono text-[10px] uppercase tracking-wider text-lightGray">WhatsApp</p>
+                                        <p class="text-sm font-semibold text-softWhite mt-0.5">+62 812-3456-7890</p>
+                                    </div>
+                                </div>
+                                <a href="https://wa.me/6281234567890?text=Halo%20Tulus%20Afif%2C%20saya%20melihat%20portofolio%20Teknik%20Elektro%20Anda%20dan%20ingin%20berdiskusi."
+                                   target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-deepSlate border border-emerald-500/40 font-bold text-xs transition-all shrink-0">
+                                    <span>Chat WhatsApp</span>
+                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+
+                            <!-- LinkedIn (Ganti URL profil LinkedIn Anda) -->
+                            <div class="rounded-2xl bg-deepSlate/90 border border-slate-700/80 hover:border-amberSignal/60 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all">
+                                <div class="flex items-center gap-4 min-w-0">
+                                    <div class="w-11 h-11 rounded-xl bg-amberSignal/10 border border-amberSignal/30 flex items-center justify-center shrink-0">
+                                        <i data-lucide="linkedin" class="w-5 h-5 text-amberSignal"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="font-mono text-[10px] uppercase tracking-wider text-lightGray">LinkedIn</p>
+                                        <p class="text-sm font-semibold text-softWhite mt-0.5 truncate">linkedin.com/in/tulus-afif-hanafianto</p>
+                                    </div>
+                                </div>
+                                <a href="https://www.linkedin.com/in/tulus-afif-hanafianto"
+                                   target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-amberSignal/15 hover:bg-amberSignal text-amberSignal hover:text-deepSlate border border-amberSignal/40 font-bold text-xs transition-all shrink-0">
+                                    <span>Kunjungi LinkedIn</span>
+                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-deepSlate border-t border-slate-800/90 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-darkCard border border-slate-700 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4 text-electricCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                    </svg>
+                </div>
+                <p class="text-xs sm:text-sm text-lightGray text-center md:text-left">
+                    &copy; <span id="current-year">2026</span> <strong class="text-softWhite font-medium">Tulus Afif Hanafianto</strong> &bull; Industrial Automation &amp; Electrical Engineering
+                </p>
+            </div>
+            <nav class="flex flex-wrap items-center justify-center gap-4 text-xs text-lightGray" aria-label="Navigasi Footer">
+                <a href="#beranda" class="hover:text-electricCyan transition-colors">Beranda</a>
+                <a href="#proyek" class="hover:text-electricCyan transition-colors">Proyek</a>
+                <a href="#keahlian" class="hover:text-electricCyan transition-colors">Keahlian</a>
+                <a href="#pengalaman" class="hover:text-electricCyan transition-colors">Pengalaman</a>
+                <a href="#kontak" class="hover:text-electricCyan transition-colors">Kontak</a>
+            </nav>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL / POP-UP STUDI KASUS PROYEK ==================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 invisible opacity-0 flex items-center justify-center p-3 sm:p-6 bg-slate-950/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <!-- Backdrop Click Zone -->
+        <div id="modal-backdrop" class="absolute inset-0"></div>
+
+        <!-- Kotak Konten Modal -->
+        <div id="modal-content" class="relative z-10 w-full max-w-4xl max-h-[90vh] bg-darkCard border border-slate-700/90 rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+            <!-- Header Modal Sticky -->
+            <div class="flex items-start justify-between gap-4 p-5 sm:p-6 bg-slate-900/90 border-b border-slate-700/80 shrink-0">
+                <div class="space-y-2 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="modal-code" class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-800 text-lightGray border border-slate-700">PRJ-01</span>
+                        <span id="modal-category" class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-electricCyan/10 text-electricCyan border border-electricCyan/30 font-semibold">PLC &amp; Otomasi</span>
+                        <span id="modal-badge" class="hidden font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-amberSignal/10 text-amberSignal border border-amberSignal/30 font-semibold"></span>
+                    </div>
+                    <h3 id="modal-title" class="text-lg sm:text-2xl font-bold text-softWhite leading-snug">
+                        Judul Proyek
+                    </h3>
+                </div>
+                <button type="button" id="modal-close-btn" aria-label="Tutup Jendela Detail"
+                        class="p-2.5 rounded-xl bg-darkCard hover:bg-rose-500/20 border border-slate-700 hover:border-rose-500/50 text-lightGray hover:text-rose-300 transition-colors shrink-0">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Isi Modal yang Bisa Di-scroll -->
+            <div class="p-5 sm:p-7 overflow-y-auto space-y-6">
+                <!-- Placeholder Gambar Skema / Ladder Diagram Ukuran Besar -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-mono text-[11px] text-electricCyan uppercase tracking-wider flex items-center gap-1.5">
+                            <i data-lucide="image" class="w-3.5 h-3.5"></i>
+                            Dokumentasi Skema / Ladder Diagram
+                        </span>
+                        <span id="modal-file-hint" class="font-mono text-[10px] text-lightGray hidden sm:inline">
+                            assets/skema-proyek-1.png
+                        </span>
+                    </div>
+
+                    <div id="modal-image-frame" class="relative w-full aspect-video rounded-2xl bg-deepSlate border-2 border-dashed border-slate-600/80 overflow-hidden flex items-center justify-center">
+                        <!-- Gambar asli dimuat otomatis jika file sudah diunggah ke folder assets/ -->
+                        <img id="modal-image" src="" alt="Skema Proyek"
+                             class="w-full h-full object-contain bg-deepSlate"
+                             onerror="this.classList.add('hidden'); document.getElementById('modal-image-placeholder').classList.remove('hidden');">
+                        <!-- Placeholder Visual Siap Ganti -->
+                        <div id="modal-image-placeholder" class="hidden absolute inset-0 blueprint-grid flex flex-col items-center justify-center p-6 text-center">
+                            <div id="modal-svg-preview" class="w-full max-w-md mb-3 opacity-85"></div>
+                            <p class="text-xs sm:text-sm font-semibold text-softWhite">
+                                Slot Gambar Skema / Ladder Diagram (Ukuran Besar)
+                            </p>
+                            <p class="text-[11px] sm:text-xs text-lightGray mt-1 max-w-md">
+                                Simpan gambar Anda di path <code id="modal-placeholder-path" class="px-1.5 py-0.5 rounded bg-slate-800 text-electricCyan font-mono">assets/skema-proyek-1.png</code> (rekomendasi rasio 16:9, mis. 1280&times;720 px) untuk menggantikan kotak ini secara otomatis.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ringkasan & Blok Tujuan + Perangkat -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Tujuan Sistem -->
+                    <div class="rounded-2xl bg-deepSlate/80 border border-slate-700/70 p-5 space-y-2.5">
+                        <h4 class="text-sm font-bold text-softWhite flex items-center gap-2">
+                            <i data-lucide="target" class="w-4 h-4 text-electricCyan"></i>
+                            Tujuan Sistem
+                        </h4>
+                        <p id="modal-objective" class="text-sm text-lightGray leading-relaxed"></p>
+                    </div>
+
+                    <!-- Perangkat / Software -->
+                    <div class="rounded-2xl bg-deepSlate/80 border border-slate-700/70 p-5 space-y-3">
+                        <h4 class="text-sm font-bold text-softWhite flex items-center gap-2">
+                            <i data-lucide="wrench" class="w-4 h-4 text-amberSignal"></i>
+                            Perangkat &amp; Software yang Digunakan
+                        </h4>
+                        <ul id="modal-tools" class="flex flex-wrap gap-2"></ul>
+                    </div>
+                </div>
+
+                <!-- Cara Kerja / Logika -->
+                <div class="rounded-2xl bg-deepSlate/80 border border-slate-700/70 p-5 sm:p-6 space-y-4">
+                    <h4 class="text-sm font-bold text-softWhite flex items-center gap-2">
+                        <i data-lucide="git-branch" class="w-4 h-4 text-electricCyan"></i>
+                        Cara Kerja / Logika Sistem
+                    </h4>
+                    <ol id="modal-logic" class="space-y-3"></ol>
+                </div>
+
+                <!-- Catatan Publikasi / Output -->
+                <div id="modal-note-box" class="rounded-xl bg-amberSignal/10 border border-amberSignal/30 p-4 flex items-start gap-3">
+                    <i data-lucide="bookmark-check" class="w-5 h-5 text-amberSignal shrink-0 mt-0.5"></i>
+                    <p id="modal-note" class="text-xs sm:text-sm text-softWhite/90 leading-relaxed"></p>
+                </div>
+            </div>
+
+            <!-- Footer Modal -->
+            <div class="px-5 sm:px-6 py-4 bg-slate-900/80 border-t border-slate-700/80 flex items-center justify-between gap-3 shrink-0">
+                <span class="font-mono text-[11px] text-lightGray hidden sm:inline">Tekan <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-softWhite">ESC</kbd> untuk menutup</span>
+                <button type="button" id="modal-close-footer"
+                        class="ml-auto px-5 py-2.5 rounded-xl bg-electricCyan hover:bg-cyan-400 text-deepSlate font-bold text-xs sm:text-sm transition-colors">
+                    Tutup Detail
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NOTIFIKASI TOAST (PENGGANTI ALERT) ==================== -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900/95 border border-electricCyan/50 shadow-2xl text-softWhite text-xs sm:text-sm font-medium backdrop-blur-md">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+            <span id="toast-message">Berhasil disalin!</span>
+        </div>
+    </div>
+
+    <!-- ==================== LOGIKA JAVASCRIPT INTERAKTIF ==================== -->
+    <script>
+        /* =====================================================================
+           1. DATA PROYEK & KARYA ILMIAH (5 PROYEK UTAMA)
+           Tips: Untuk menampilkan gambar skema/ladder asli, buat folder "assets/"
+           di sebelah index.html dan sesuaikan nama file di properti `imageSrc`.
+           ===================================================================== */
+        const PROJECTS_DATA = [
+            {
+                id: 1,
+                code: 'PRJ-01',
+                category: 'plc',
+                categoryLabel: 'PLC & Otomasi',
+                badge: 'Naskah Jurnal Ilmiah',
+                badgeTone: 'amber',
+                title: 'Kendali Forward-Reverse & Star-Delta Motor Induksi 3 Fasa (1 HP) Berbasis PLC Omron CP1E-E40DR-A',
+                shortDesc: 'Perancangan wiring daya & kontrol di CADe_SIMU serta pemrograman ladder diagram (Set/Reset & interlock) di CX-Programmer menggunakan kontaktor dan TOR Schneider.',
+                tags: ['PLC Omron CP1E', 'CX-Programmer', 'CADe_SIMU', 'Schneider TOR'],
+                imageSrc: 'assets/skema-proyek-1.png',
+                svgType: 'ladder',
+                objective: 'Merancang, mensimulasikan, dan menguji keandalan sistem kendali putaran dua arah (Forward-Reverse) serta pengasutan awal Star-Delta pada motor induksi 3 fasa 1 HP guna menekan arus lonjakan start dan mencegah hubung singkat antar fasa melalui pengamanan interlock perangkat keras dan perangkat lunak.',
+                tools: [
+                    'PLC Omron CP1E-E40DR-A',
+                    'CX-Programmer (Ladder Diagram)',
+                    'CADe_SIMU (Wiring Daya & Kontrol)',
+                    'Kontaktor Schneider Electric',
+                    'Thermal Overload Relay (TOR) Schneider',
+                    'Motor Induksi 3 Fasa (1 HP)'
+                ],
+                logicSteps: [
+                    'Wiring daya & kontrol dirancang pada CADe_SIMU menggunakan MCB 3 fasa, kontaktor utama/arah (KM Forward & KM Reverse), kontaktor Star-Delta, serta kontak pengaman TOR NC.',
+                    'Logika ladder diagram pada CX-Programmer menerapkan instruksi Set/Reset untuk penguncian status arah putaran sehingga operator cukup menekan tombol sesaat (momentary push button).',
+                    'Sistem pengaman interlock ganda (software interlock melalui kontak bantu NC internal PLC dan hardware interlock antar koil kontaktor) memastikan KM Forward dan KM Reverse mustahil aktif bersamaan.',
+                    'Saat motor mulai berjalan, konfigurasi otomatis masuk pada mode Star (Y) selama jeda timer untuk meredam lonjakan arus start, kemudian berpindah aman ke mode Delta (Δ) untuk operasi nominal.',
+                    'Apabila terjadi beban lebih, kontak bantu Thermal Overload Relay (TOR) langsung memutus rangkaian kendali dan mematikan seluruh output motor.'
+                ],
+                note: 'Bagian dari naskah jurnal ilmiah pengujian kinerja interlock pada kendali motor induksi 3 fasa berbasis PLC Omron CP1E-E40DR-A.'
+            },
+            {
+                id: 2,
+                code: 'PRJ-02',
+                category: 'power',
+                categoryLabel: 'Sistem Tenaga & MCC',
+                badge: 'Studi Proposal Industri • PT TPPI Tuban',
+                badgeTone: 'amber',
+                title: 'Analisis Sistem Kelistrikan pada Motor Control Center (MCC)',
+                shortDesc: 'Kajian arsitektur distribusi daya panel MCC, koordinasi pengaman, dan analisis beban untuk lingkungan industri petrokimia/migas (studi PT TPPI Tuban).',
+                tags: ['Panel MCC', 'Distribusi Daya', 'Koordinasi Proteksi', 'Oil & Gas'],
+                imageSrc: 'assets/skema-proyek-2.png',
+                svgType: 'mcc',
+                objective: 'Mengkaji keandalan arsitektur distribusi daya tegangan rendah pada panel Motor Control Center (MCC) di lingkungan pabrik petrokimia/migas, meliputi klasifikasi beban motor, selektivitas koordinasi alat pengaman, serta praktik pemeliharaan preventif untuk menjamin kontinuitas operasi.',
+                tools: [
+                    'Motor Control Center (MCC) Panel',
+                    'Single Line Diagram (SLD)',
+                    'Circuit Breaker & Thermal Protection',
+                    'Analisis Beban & Drop Tegangan',
+                    'Standar Keselamatan Industri Migas',
+                    'Mendeley (Referensi Standar)'
+                ],
+                logicSteps: [
+                    'Pemetaan hierarki distribusi daya mulai dari transformator step-down, busbar utama MCC, hingga masing-masing kompartemen starter motor (DOL, Star-Delta, maupun VSD).',
+                    'Identifikasi profil beban dan faktor daya motor-motor kritis di fasilitas pengolahan petrokimia untuk mengevaluasi kapasitas hantar arus kabel dan busbar.',
+                    'Analisis koordinasi pengaman arus lebih dan hubung singkat antara MCCB/ACB incoming dengan proteksi feeder cabang agar gangguan terisolasi secara selektif (tanpa total blackout).',
+                    'Penyusunan kerangka studi evaluasi keandalan serta rekomendasi inspeksi kelistrikan rutin untuk proposal Praktik Pelatihan Industri di PT TPPI Tuban.'
+                ],
+                note: 'Disusun sebagai studi proposal Praktik Pelatihan Industri di PT Trans-Pacific Petrochemical Indotama (TPPI), Tuban.'
+            },
+            {
+                id: 3,
+                code: 'PRJ-03',
+                category: 'embedded',
+                categoryLabel: 'Embedded & Riset',
+                badge: 'Naskah Publikasi Ilmiah',
+                badgeTone: 'cyan',
+                title: 'Evaluasi Sistem Pengisian Baterai Lithium-Ion Motor Listrik Menggunakan Panel Surya Off-Grid MPPT',
+                shortDesc: 'Analisis performa pengisian daya baterai Lithium-Ion motor listrik berbasis teknologi Maximum Power Point Tracking (MPPT) pada sistem surya mandiri.',
+                tags: ['Solar PV Off-Grid', 'MPPT', 'Lithium-Ion', 'Riset Energi'],
+                imageSrc: 'assets/skema-proyek-3.png',
+                svgType: 'mppt',
+                objective: 'Mengevaluasi efisiensi dan kestabilan proses pengisian daya baterai Lithium-Ion untuk kendaraan motor listrik menggunakan sistem Pembangkit Listrik Tenaga Surya (PLTS) Off-Grid yang dikendalikan oleh solar charge controller berteknologi MPPT.',
+                tools: [
+                    'Panel Surya (PV Module) Off-Grid',
+                    'Solar Charge Controller MPPT',
+                    'Baterai Lithium-Ion Motor Listrik',
+                    'Pengukuran Arus, Tegangan & Daya',
+                    'Mendeley Reference Manager',
+                    'Analisis Kurva Efisiensi & State of Charge'
+                ],
+                logicSteps: [
+                    'Panel surya mengonversi radiasi matahari menjadi energi listrik DC dengan karakter tegangan dan arus yang berubah-ubah sesuai intensitas cahaya.',
+                    'Algoritma MPPT secara aktif melacak titik daya maksimum (Vmp & Imp) panel surya serta menyesuaikan tegangan keluaran menuju karakteristik pengisian baterai Lithium-Ion.',
+                    'Evaluasi tahapan pengisian Constant Current / Constant Voltage (CC-CV) dilakukan untuk mengamati kecepatan pengisian, kenaikan suhu, serta efisiensi transfer daya.',
+                    'Perbandingan data pengujian harian diolah untuk memvalidasi keandalan sistem pengisian surya off-grid sebagai solusi pengisian ramah lingkungan.'
+                ],
+                note: 'Karya tulis ini disusun dalam bentuk naskah publikasi ilmiah yang mengevaluasi kinerja pengisian daya berbasis MPPT.'
+            },
+            {
+                id: 4,
+                code: 'PRJ-04',
+                category: 'power',
+                categoryLabel: 'Sistem Tenaga & MCC',
+                badge: 'Simulasi & Kajian Daya',
+                badgeTone: 'cyan',
+                title: 'Simulasi Elektronika Daya & Analisis Sistem Tenaga Listrik',
+                shortDesc: 'Simulasi rangkaian penyearah terkendali dan konverter di PSIM, kajian koordinasi protection relay, serta analisis generator sinkron 3 fasa dan PLTGL.',
+                tags: ['PSIM', 'Penyearah & Konverter', 'Protection Relay', 'PLTGL'],
+                imageSrc: 'assets/skema-proyek-4.png',
+                svgType: 'power',
+                objective: 'Membangun pemahaman komprehensif melalui simulasi komputer dan analisis matematis pada rangkaian konversi energi elektronika daya, koordinasi sistem proteksi tenaga listrik, karakteristik generator sinkron 3 fasa, dan potensi Pembangkit Listrik Tenaga Gelombang Laut (PLTGL).',
+                tools: [
+                    'PSIM (Power Simulation)',
+                    'Penyearah Terkendali & DC-DC Konverter',
+                    'Protection Relay (OCR/GFR)',
+                    'Generator Sinkron 3 Fasa',
+                    'Studi Pembangkit Gelombang Laut (PLTGL)',
+                    'Analisis Gelombang & Harmonik'
+                ],
+                logicSteps: [
+                    'Pemodelan rangkaian penyearah terkendali (thyristor/SCR) dan konverter daya di PSIM untuk mengamati perubahan sudut penyulutan terhadap tegangan rata-rata DC dan bentuk gelombang keluaran.',
+                    'Kajian koordinasi protection relay untuk menentukan setelan arus dan tunda waktu (time dial setting) sehingga pengaman utama dan cadangan bekerja berurutan tanpa saling bertabrakan.',
+                    'Analisis karakteristik operasi generator sinkron 3 fasa meliputi pengaturan eksitasi, impedansi sinkron, dan kestabilan tegangan terhadap variasi beban.',
+                    'Evaluasi konsep konversi energi mekanik gelombang menjadi energi listrik pada sistem Pembangkit Listrik Tenaga Gelombang Laut (PLTGL).'
+                ],
+                note: 'Rangkaian simulasi dan laporan analisis terstruktur sebagai fondasi penguasaan sistem tenaga dan elektronika daya industri.'
+            },
+            {
+                id: 5,
+                code: 'PRJ-05',
+                category: 'embedded',
+                categoryLabel: 'Embedded & Riset',
+                badge: 'Prototipe Hardware',
+                badgeTone: 'emerald',
+                title: 'Prototipe Sistem Monitoring Mikrokontroler ESP8266MOD & Layar 0,96" RGB IPS OLED',
+                shortDesc: 'Rancangan perangkat keras sistem tertanam berbasis Wi-Fi ESP8266MOD dengan antarmuka tampilan visual berwarna yang tajam pada layar IPS OLED 0,96 inci.',
+                tags: ['ESP8266MOD', 'RGB IPS OLED 0.96"', 'Embedded System', 'SPI Display'],
+                imageSrc: 'assets/skema-proyek-5.png',
+                svgType: 'oled',
+                objective: 'Merancang dan merakit prototipe perangkat monitoring kompak berbasis mikrokontroler ESP8266MOD yang mampu menyajikan informasi status dan parameter pembacaan secara jernih pada antarmuka warna layar 0,96" RGB IPS OLED.',
+                tools: [
+                    'Mikrokontroler ESP8266MOD',
+                    'Layar 0,96" RGB IPS OLED',
+                    'Antarmuka Komunikasi SPI / Pin GPIO',
+                    'Desain UI Status Visual Berwarna',
+                    'Catu Daya Regulasi 3,3V DC',
+                    'Pengujian Integrasi Perangkat Keras'
+                ],
+                logicSteps: [
+                    'Perancangan skema pengkabelan antarmuka ESP8266MOD dengan layar 0,96" RGB IPS OLED pada level logika 3,3V yang aman beserta jalur suplai daya stabil.',
+                    'Inisialisasi driver layar dan konfigurasi pemetaan pin GPIO/SPI agar proses pembaruan grafis berjalan cepat tanpa kedipan (flicker).',
+                    'Penyusunan tata letak antarmuka visual berwarna (label indikator status, angka parameter, serta ikon) agar informasi teknis mudah dibaca dari berbagai sudut pandang berkat panel IPS.',
+                    'Pengujian responsivitas tampilan, stabilitas suplai daya, serta kesiapan konektivitas nirkabel Wi-Fi ESP8266MOD untuk pengembangan telemetri lanjutan.'
+                ],
+                note: 'Prototipe perangkat keras siap dikembangkan menjadi node monitoring nirkabel untuk aplikasi IoT industri maupun laboratorium.'
+            }
+        ];
+
+        /* =====================================================================
+           2. DATA KEAHLIAN TEKNIS (3 TAB INTERAKTIF)
+           ===================================================================== */
+        const SKILLS_DATA = {
+            automation: {
+                title: 'Otomasi & Kontrol Industri',
+                subtitle: 'Perancangan panel kendali, pemrograman logika PLC, dan proteksi motor induksi 3 fasa untuk kebutuhan manufaktur maupun Oil & Gas.',
+                badge: 'Industrial Control',
+                items: [
+                    {
+                        name: 'PLC Omron CP1E-E40DR-A',
+                        level: 'Inti',
+                        percent: 88,
+                        icon: 'cpu',
+                        desc: 'Pemetaan I/O, perancangan logika sekuensial, kontrol arah putaran, serta pengujian interlock pada unit PLC kompak.'
+                    },
+                    {
+                        name: 'CX-Programmer',
+                        level: 'Inti',
+                        percent: 88,
+                        icon: 'terminal-square',
+                        desc: 'Pemrograman Ladder Diagram menggunakan instruksi Set/Reset, timer, counter, serta simulasi logika sebelum unggah ke perangkat.'
+                    },
+                    {
+                        name: 'CADe_SIMU',
+                        level: 'Mahir',
+                        percent: 90,
+                        icon: 'pen-tool',
+                        desc: 'Menggambar dan memverifikasi skema wiring daya serta kontrol 3 fasa (DOL, Forward-Reverse, Star-Delta) secara interaktif.'
+                    },
+                    {
+                        name: 'Komponen Schneider (Kontaktor & TOR)',
+                        level: 'Aplikatif',
+                        percent: 84,
+                        icon: 'shield-check',
+                        desc: 'Pemilihan dan pengkabelan kontaktor daya, kontak bantu NO/NC interlock, serta proteksi Thermal Overload Relay (TOR).'
+                    },
+                    {
+                        name: 'Motor Induksi 3 Fasa',
+                        level: 'Aplikatif',
+                        percent: 85,
+                        icon: 'cog',
+                        desc: 'Memahami prinsip kerja, konfigurasi pengasutan Star-Delta, pembalikan urutan fasa, serta proteksi arus lebih motor 1 HP.'
+                    },
+                    {
+                        name: 'Arsitektur Safety Interlock',
+                        level: 'Riset',
+                        percent: 86,
+                        icon: 'lock',
+                        desc: 'Implementasi interlock ganda (hardware & software) untuk mencegah kegagalan hubung singkat fasa dan menjamin operasi aman.'
+                    }
+                ]
+            },
+            power: {
+                title: 'Simulasi & Sistem Tenaga',
+                subtitle: 'Pemodelan rangkaian elektronika daya, evaluasi distribusi panel MCC petrokimia/migas, serta kajian energi terbarukan.',
+                badge: 'Power Engineering',
+                items: [
+                    {
+                        name: 'PSIM (Power Simulation)',
+                        level: 'Mahir',
+                        percent: 84,
+                        icon: 'activity',
+                        desc: 'Simulasi penyearah terkendali, konverter daya DC-DC, serta analisis bentuk gelombang tegangan dan arus transien.'
+                    },
+                    {
+                        name: 'Motor Control Center (MCC)',
+                        level: 'Kajian',
+                        percent: 82,
+                        icon: 'server',
+                        desc: 'Pemahaman struktur distribusi daya panel MCC, kompartemen starter, dan evaluasi beban pada lingkungan industri petrokimia/migas.'
+                    },
+                    {
+                        name: 'Koordinasi Protection Relay',
+                        level: 'Kajian',
+                        percent: 78,
+                        icon: 'shield-alert',
+                        desc: 'Prinsip selektivitas koordinasi pengaman gangguan arus lebih dan hubung singkat untuk menjaga keandalan suplai.'
+                    },
+                    {
+                        name: 'Generator Sinkron 3 Fasa',
+                        level: 'Akademik',
+                        percent: 80,
+                        icon: 'gauge',
+                        desc: 'Analisis pengaturan tegangan, sistem eksitasi, serta karakteristik kerja generator terhadap perubahan beban industri.'
+                    },
+                    {
+                        name: 'Sistem Surya Off-Grid MPPT',
+                        level: 'Riset',
+                        percent: 83,
+                        icon: 'sun',
+                        desc: 'Evaluasi efisiensi pengisian baterai Lithium-Ion motor listrik berbasis pelacakan titik daya maksimum (MPPT).'
+                    },
+                    {
+                        name: 'PLTGL (Gelombang Laut)',
+                        level: 'Kajian',
+                        percent: 75,
+                        icon: 'waves',
+                        desc: 'Studi potensi serta konsep konversi energi mekanik gelombang laut menjadi tenaga listrik terbarukan.'
+                    }
+                ]
+            },
+            embedded: {
+                title: 'Mikrokontroler & Dokumentasi',
+                subtitle: 'Pengembangan prototipe sistem tertanam untuk monitoring visual serta pengelolaan sitasi dan penulisan ilmiah berstandar.',
+                badge: 'Embedded & Research',
+                items: [
+                    {
+                        name: 'ESP8266MOD',
+                        level: 'Aplikatif',
+                        percent: 82,
+                        icon: 'wifi',
+                        desc: 'Perancangan rangkaian dasar mikrokontroler Wi-Fi 3,3V untuk kebutuhan akuisisi data dan kesiapan monitoring jarak jauh.'
+                    },
+                    {
+                        name: 'Layar 0,96" RGB IPS OLED',
+                        level: 'Aplikatif',
+                        percent: 80,
+                        icon: 'monitor',
+                        desc: 'Integrasi antarmuka display grafis berwarna untuk menampilkan indikator status dan parameter pembacaan secara jelas.'
+                    },
+                    {
+                        name: 'Mendeley Reference Manager',
+                        level: 'Mahir',
+                        percent: 90,
+                        icon: 'book-marked',
+                        desc: 'Manajemen pustaka, sitasi otomatis standar jurnal, dan pengarsipan referensi teknis secara sistematis.'
+                    },
+                    {
+                        name: 'Penulisan Naskah Ilmiah',
+                        level: 'Aktif',
+                        percent: 86,
+                        icon: 'file-text',
+                        desc: 'Penyusunan laporan pengujian interlock PLC dan evaluasi sistem pengisian baterai surya MPPT dalam format publikasi ilmiah.'
+                    },
+                    {
+                        name: 'Dokumentasi Proposal Industri',
+                        level: 'Aplikatif',
+                        percent: 84,
+                        icon: 'clipboard-list',
+                        desc: 'Merangkai latar belakang teknis, tujuan kajian, serta ruang lingkup studi kelistrikan MCC untuk pengajuan industri.'
+                    },
+                    {
+                        name: 'Komunikasi & Presentasi Teknis',
+                        level: 'Aplikatif',
+                        percent: 88,
+                        icon: 'mic',
+                        desc: 'Terlatih sebagai MC LKMM Pra-Dasar dan aktif dalam persidangan Mubes sehingga efektif menyampaikan ide teknis ke audiens.'
+                    }
+                ]
+            }
+        };
+
+        /* =====================================================================
+           3. GENERATOR SVG SKEMATIK TEKNIK (THUMBNAIL & PLACEHOLDER BESAR)
+           Memastikan tampilan tetap rapi & tajam tanpa dependensi gambar luar.
+           ===================================================================== */
+        function getProjectSchematicSVG(type, isLarge = false) {
+            const cls = isLarge ? 'w-full h-32 sm:h-40' : 'w-full h-full';
+            switch (type) {
+                case 'ladder':
+                    return `
+                    <svg class="${cls}" viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <!-- Power rails Ladder Diagram -->
+                        <line x1="28" y1="16" x2="28" y2="134" stroke="#06B6D4" stroke-width="2.5"/>
+                        <line x1="332" y1="16" x2="332" y2="134" stroke="#06B6D4" stroke-width="2.5"/>
+                        <!-- Rung 1: FWD dengan Interlock NC -->
+                        <line x1="28" y1="48" x2="86" y2="48" stroke="#94A3B8" stroke-width="1.8"/>
+                        <line x1="86" y1="36" x2="86" y2="60" stroke="#F1F5F9" stroke-width="2"/>
+                        <line x1="98" y1="36" x2="98" y2="60" stroke="#F1F5F9" stroke-width="2"/>
+                        <text x="72" y="29" fill="#06B6D4" font-family="JetBrains Mono, monospace" font-size="9">0.00 FWD</text>
+                        <line x1="98" y1="48" x2="170" y2="48" stroke="#94A3B8" stroke-width="1.8"/>
+                        <!-- Kontak NC Interlock -->
+                        <line x1="170" y1="36" x2="170" y2="60" stroke="#F59E0B" stroke-width="2"/>
+                        <line x1="184" y1="36" x2="184" y2="60" stroke="#F59E0B" stroke-width="2"/>
+                        <line x1="167" y1="60" x2="187" y2="36" stroke="#F59E0B" stroke-width="2"/>
+                        <text x="155" y="29" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="9">100.01</text>
+                        <line x1="184" y1="48" x2="262" y2="48" stroke="#94A3B8" stroke-width="1.8"/>
+                        <!-- Coil Output -->
+                        <path d="M270 35 A16 16 0 0 0 270 61" stroke="#10B981" stroke-width="2"/>
+                        <path d="M286 35 A16 16 0 0 1 286 61" stroke="#10B981" stroke-width="2"/>
+                        <text x="260" y="29" fill="#10B981" font-family="JetBrains Mono, monospace" font-size="9">100.00</text>
+                        <line x1="292" y1="48" x2="332" y2="48" stroke="#94A3B8" stroke-width="1.8"/>
+                        <!-- Rung 2: REV dengan Interlock NC -->
+                        <line x1="28" y1="104" x2="86" y2="104" stroke="#94A3B8" stroke-width="1.8"/>
+                        <line x1="86" y1="92" x2="86" y2="116" stroke="#F1F5F9" stroke-width="2"/>
+                        <line x1="98" y1="92" x2="98" y2="116" stroke="#F1F5F9" stroke-width="2"/>
+                        <text x="72" y="85" fill="#06B6D4" font-family="JetBrains Mono, monospace" font-size="9">0.01 REV</text>
+                        <line x1="98" y1="104" x2="170" y2="104" stroke="#94A3B8" stroke-width="1.8"/>
+                        <line x1="170" y1="92" x2="170" y2="116" stroke="#F59E0B" stroke-width="2"/>
+                        <line x1="184" y1="92" x2="184" y2="116" stroke="#F59E0B" stroke-width="2"/>
+                        <line x1="167" y1="116" x2="187" y2="92" stroke="#F59E0B" stroke-width="2"/>
+                        <text x="155" y="85" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="9">100.00</text>
+                        <line x1="184" y1="104" x2="262" y2="104" stroke="#94A3B8" stroke-width="1.8"/>
+                        <path d="M270 91 A16 16 0 0 0 270 117" stroke="#F59E0B" stroke-width="2"/>
+                        <path d="M286 91 A16 16 0 0 1 286 117" stroke="#F59E0B" stroke-width="2"/>
+                        <text x="260" y="85" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="9">100.01</text>
+                        <line x1="292" y1="104" x2="332" y2="104" stroke="#94A3B8" stroke-width="1.8"/>
+                        <text x="36" y="138" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="8">INTERLOCK: Y-Δ / FWD-REV // CP1E-E40DR-A</text>
+                    </svg>`;
+                case 'mcc':
+                    return `
+                    <svg class="${cls}" viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <!-- Main 3-phase busbar -->
+                        <line x1="40" y1="30" x2="320" y2="30" stroke="#F59E0B" stroke-width="3"/>
+                        <text x="40" y="21" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="9">MAIN BUSBAR 380V / 3Φ / 50Hz</text>
+                        <!-- Vertical MCC Cubicles -->
+                        ${[80, 150, 220, 290].map((x, idx) => `
+                            <line x1="${x}" y1="30" x2="${x}" y2="54" stroke="#94A3B8" stroke-width="1.8"/>
+                            <rect x="${x - 20}" y="54" width="40" height="22" rx="4" fill="#1E293B" stroke="${idx === 0 ? '#06B6D4' : '#475569'}" stroke-width="1.5"/>
+                            <text x="${x - 12}" y="68" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="8">CB${idx + 1}</text>
+                            <line x1="${x}" y1="76" x2="${x}" y2="96" stroke="#94A3B8" stroke-width="1.8"/>
+                            <circle cx="${x}" cy="112" r="16" fill="#0F172A" stroke="#06B6D4" stroke-width="1.8"/>
+                            <text x="${x - 5}" y="116" fill="#06B6D4" font-family="JetBrains Mono, monospace" font-size="11" font-weight="bold">M</text>
+                            <text x="${x - 16}" y="140" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="8">FDR-0${idx + 1}</text>
+                        `).join('')}
+                    </svg>`;
+                case 'mppt':
+                    return `
+                    <svg class="${cls}" viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <!-- Axes -->
+                        <line x1="40" y1="120" x2="320" y2="120" stroke="#475569" stroke-width="1.5"/>
+                        <line x1="40" y1="20" x2="40" y2="120" stroke="#475569" stroke-width="1.5"/>
+                        <!-- P-V Curve -->
+                        <path d="M40 118 C110 100, 175 30, 222 30 C258 30, 286 78, 302 118" stroke="#06B6D4" stroke-width="2.5" fill="none"/>
+                        <!-- Area under curve -->
+                        <path d="M40 118 C110 100, 175 30, 222 30 C258 30, 286 78, 302 118 L40 118 Z" fill="rgba(6,182,212,0.1)"/>
+                        <!-- MPP Point -->
+                        <line x1="222" y1="30" x2="222" y2="120" stroke="#F59E0B" stroke-width="1.4" stroke-dasharray="4 4"/>
+                        <circle cx="222" cy="30" r="5" fill="#F59E0B"/>
+                        <text x="234" y="34" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="9" font-weight="bold">MPP (Pmax)</text>
+                        <!-- Labels -->
+                        <text x="48" y="28" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="8">DAYA (W)</text>
+                        <text x="260" y="135" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="8">TEGANGAN (V)</text>
+                        <!-- Battery Tag -->
+                        <rect x="64" y="42" width="66" height="24" rx="5" fill="#0F172A" stroke="#10B981" stroke-width="1.4"/>
+                        <text x="73" y="57" fill="#10B981" font-family="JetBrains Mono, monospace" font-size="8">Li-Ion CC/CV</text>
+                    </svg>`;
+                case 'power':
+                    return `
+                    <svg class="${cls}" viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <!-- Horizontal baseline -->
+                        <line x1="24" y1="78" x2="336" y2="78" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 4"/>
+                        <!-- 3-phase sine waves -->
+                        <path d="M24 78 Q63 22, 102 78 T180 78 T258 78 T336 78" stroke="#06B6D4" stroke-width="2.2" fill="none"/>
+                        <path d="M24 108 Q63 26, 102 52 T180 104 T258 52 T336 104" stroke="#F59E0B" stroke-width="1.8" stroke-opacity="0.85" fill="none"/>
+                        <path d="M24 46 Q63 128, 102 104 T180 52 T258 104 T336 52" stroke="#10B981" stroke-width="1.8" stroke-opacity="0.7" fill="none"/>
+                        <text x="26" y="22" fill="#06B6D4" font-family="JetBrains Mono, monospace" font-size="9">PSIM // 3Φ WAVEFORM &amp; RECTIFIER</text>
+                        <rect x="234" y="114" width="102" height="22" rx="4" fill="#0F172A" stroke="#475569"/>
+                        <text x="243" y="128" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="8">RELAY &bull; PLTGL</text>
+                    </svg>`;
+                case 'oled':
+                default:
+                    return `
+                    <svg class="${cls}" viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <!-- ESP8266 Module -->
+                        <rect x="46" y="34" width="96" height="82" rx="8" fill="#0F172A" stroke="#475569" stroke-width="1.8"/>
+                        <rect x="64" y="48" width="60" height="40" rx="3" fill="#1E293B" stroke="#94A3B8" stroke-width="1"/>
+                        <text x="69" y="72" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="9">ESP8266</text>
+                        <text x="66" y="106" fill="#06B6D4" font-family="JetBrains Mono, monospace" font-size="8">3.3V WI-FI</text>
+                        <!-- SPI Bus Wires -->
+                        <line x1="142" y1="56" x2="200" y2="56" stroke="#06B6D4" stroke-width="1.8"/>
+                        <line x1="142" y1="74" x2="200" y2="74" stroke="#F59E0B" stroke-width="1.8"/>
+                        <line x1="142" y1="92" x2="200" y2="92" stroke="#10B981" stroke-width="1.8"/>
+                        <text x="155" y="49" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="8">SPI</text>
+                        <!-- RGB IPS OLED Screen -->
+                        <rect x="200" y="32" width="114" height="86" rx="8" fill="#0F172A" stroke="#06B6D4" stroke-width="2"/>
+                        <rect x="210" y="42" width="94" height="62" rx="4" fill="#020617" stroke="#334155"/>
+                        <rect x="218" y="50" width="78" height="10" rx="2" fill="#06B6D4" fill-opacity="0.25"/>
+                        <text x="223" y="58" fill="#06B6D4" font-family="JetBrains Mono, monospace" font-size="7">IPS OLED 0.96"</text>
+                        <text x="220" y="80" fill="#10B981" font-family="JetBrains Mono, monospace" font-size="13" font-weight="bold">OK 98%</text>
+                        <rect x="220" y="88" width="52" height="5" rx="2.5" fill="#F59E0B"/>
+                        <rect x="275" y="88" width="19" height="5" rx="2.5" fill="#334155"/>
+                    </svg>`;
+            }
+        }
+
+        /* Helper style badge untuk kartu proyek */
+        function getBadgeClass(tone) {
+            if (tone === 'amber') return 'bg-amberSignal/10 text-amberSignal border-amberSignal/30';
+            if (tone === 'emerald') return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30';
+            return 'bg-electricCyan/10 text-electricCyan border-electricCyan/30';
+        }
+
+        /* Safe wrapper untuk inisialisasi ulang ikon Lucide */
+        function refreshIcons() {
+            try {
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+            } catch (err) {
+                console.warn('Lucide icon gagal diinisialisasi:', err);
+            }
+        }
+
+        /* =====================================================================
+           4. RENDER KARTU PROYEK & FILTER KATEGORI REAL-TIME
+           ===================================================================== */
+        const projectsGrid = document.getElementById('projects-grid');
+        let activeFilter = 'all';
+
+        function renderProjects(filter = 'all') {
+            if (!projectsGrid) return;
+
+            const filtered = filter === 'all'
+                ? PROJECTS_DATA
+                : PROJECTS_DATA.filter(p => p.category === filter);
+
+            const countEl = document.getElementById('project-count');
+            if (countEl) {
+                countEl.textContent = `Menampilkan ${filtered.length} dari ${PROJECTS_DATA.length} proyek`;
+            }
+
+            projectsGrid.innerHTML = '';
+
+            filtered.forEach((project, idx) => {
+                const card = document.createElement('article');
+                card.className = 'industrial-card card-animate-in group flex flex-col h-full rounded-2xl bg-darkCard border border-slate-700/80 overflow-hidden cursor-pointer focus:outline-none focus:ring-2 focus:ring-electricCyan/70';
+                card.style.animationDelay = `${idx * 55}ms`;
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('role', 'button');
+                card.setAttribute('aria-label', `Lihat detail studi kasus: ${project.title}`);
+
+                const tagsHtml = project.tags.map(tag =>
+                    `<span class="px-2 py-1 rounded-md bg-deepSlate/90 border border-slate-700/80 font-mono text-[10px] text-lightGray">${tag}</span>`
+                ).join('');
+
+                card.innerHTML = `
+                    <!-- Visual Thumbnail Skema Teknis -->
+                    <div class="relative h-44 bg-deepSlate border-b border-slate-700/80 overflow-hidden p-3 flex items-center justify-center">
+                        <div class="absolute inset-0 blueprint-grid opacity-60"></div>
+                        <div class="relative z-10 w-full h-full flex items-center justify-center group-hover:scale-[1.03] transition-transform duration-300">
+                            ${getProjectSchematicSVG(project.svgType, false)}
+                        </div>
+                        <span class="absolute top-3 left-3 z-20 font-mono text-[10px] px-2 py-0.5 rounded bg-slate-900/90 border border-slate-700 text-lightGray">
+                            ${project.code}
+                        </span>
+                        <span class="absolute top-3 right-3 z-20 font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-slate-900/90 border border-electricCyan/40 text-electricCyan font-medium">
+                            ${project.categoryLabel}
+                        </span>
+                    </div>
+
+                    <!-- Isi Kartu -->
+                    <div class="p-5 sm:p-6 flex flex-col flex-1">
+                        <!-- Badge Khusus (Jurnal / Proposal / Prototipe) -->
+                        <div class="mb-3">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-mono text-[10px] font-semibold ${getBadgeClass(project.badgeTone)}">
+                                <i data-lucide="award" class="w-3 h-3 shrink-0"></i>
+                                <span>${project.badge}</span>
+                            </span>
+                        </div>
+
+                        <h3 class="text-base sm:text-[1.05rem] font-bold text-softWhite group-hover:text-electricCyan transition-colors leading-snug mb-2.5">
+                            ${project.title}
+                        </h3>
+
+                        <p class="text-xs sm:text-sm text-lightGray leading-relaxed mb-4 line-clamp-3">
+                            ${project.shortDesc}
+                        </p>
+
+                        <!-- Tags Software/Hardware -->
+                        <div class="flex flex-wrap gap-1.5 mb-5 mt-auto">
+                            ${tagsHtml}
+                        </div>
+
+                        <!-- Aksi Footer Kartu -->
+                        <div class="pt-4 border-t border-slate-700/70 flex items-center justify-between text-xs font-semibold">
+                            <span class="text-electricCyan group-hover:text-cyan-300 flex items-center gap-1.5">
+                                <span>Lihat Studi Kasus</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                            </span>
+                            <span class="font-mono text-[10px] text-lightGray flex items-center gap-1">
+                                <i data-lucide="maximize-2" class="w-3 h-3"></i>
+                                Detail
+                            </span>
+                        </div>
+                    </div>
+                `;
+
+                /* Buka Modal saat klik atau tekan Enter/Spasi */
+                card.addEventListener('click', () => openProjectModal(project.id));
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openProjectModal(project.id);
+                    }
+                });
+
+                projectsGrid.appendChild(card);
+            });
+
+            refreshIcons();
+        }
+
+        /* Event listener tombol filter proyek */
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.dataset.filter;
+                if (target === activeFilter) return;
+                activeFilter = target;
+
+                filterBtns.forEach(b => {
+                    const isActive = b.dataset.filter === target;
+                    b.classList.toggle('bg-electricCyan', isActive);
+                    b.classList.toggle('text-deepSlate', isActive);
+                    b.classList.toggle('border-electricCyan', isActive);
+                    b.classList.toggle('shadow-md', isActive);
+                    b.classList.toggle('shadow-electricCyan/15', isActive);
+
+                    b.classList.toggle('bg-darkCard', !isActive);
+                    b.classList.toggle('text-lightGray', !isActive);
+                    b.classList.toggle('border-slate-700/80', !isActive);
+                });
+
+                renderProjects(target);
+            });
+        });
+
+        /* =====================================================================
+           5. MODAL / POP-UP STUDI KASUS PROYEK
+           ===================================================================== */
+        const modalEl = document.getElementById('project-modal');
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+        const modalCloseFooter = document.getElementById('modal-close-footer');
+
+        function openProjectModal(projectId) {
+            const project = PROJECTS_DATA.find(p => p.id === projectId);
+            if (!project || !modalEl) return;
+
+            document.getElementById('modal-code').textContent = project.code;
+            document.getElementById('modal-category').textContent = project.categoryLabel;
+            document.getElementById('modal-title').textContent = project.title;
+
+            const badgeEl = document.getElementById('modal-badge');
+            badgeEl.textContent = project.badge;
+            badgeEl.className = `font-mono text-[10px] px-2.5 py-0.5 rounded-full border font-semibold ${getBadgeClass(project.badgeTone)}`;
+
+            document.getElementById('modal-objective').textContent = project.objective;
+            document.getElementById('modal-note').textContent = project.note;
+            document.getElementById('modal-file-hint').textContent = project.imageSrc;
+            document.getElementById('modal-placeholder-path').textContent = project.imageSrc;
+
+            // Reset gambar & placeholder skema
+            const imgEl = document.getElementById('modal-image');
+            const placeholderEl = document.getElementById('modal-image-placeholder');
+            const svgPreviewEl = document.getElementById('modal-svg-preview');
+            svgPreviewEl.innerHTML = getProjectSchematicSVG(project.svgType, true);
+
+            placeholderEl.classList.add('hidden');
+            imgEl.classList.remove('hidden');
+            imgEl.alt = `Skema dan dokumentasi ${project.title}`;
+            imgEl.src = project.imageSrc;
+
+            // Render daftar perangkat & software
+            const toolsEl = document.getElementById('modal-tools');
+            toolsEl.innerHTML = project.tools.map(tool => `
+                <li class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-darkCard border border-slate-700 text-xs font-medium text-softWhite">
+                    <span class="w-1.5 h-1.5 rounded-full bg-electricCyan"></span>
+                    <span>${tool}</span>
+                </li>
+            `).join('');
+
+            // Render langkah cara kerja / logika
+            const logicEl = document.getElementById('modal-logic');
+            logicEl.innerHTML = project.logicSteps.map((step, i) => `
+                <li class="flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-lg bg-electricCyan/15 border border-electricCyan/30 text-electricCyan font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        ${String(i + 1).padStart(2, '0')}
+                    </span>
+                    <p class="text-sm text-lightGray leading-relaxed">${step}</p>
+                </li>
+            `).join('');
+
+            // Tampilkan modal dengan animasi halus
+            modalEl.classList.remove('invisible', 'opacity-0');
+            modalEl.classList.add('modal-open', 'opacity-100');
+            document.body.classList.add('overflow-hidden');
+
+            refreshIcons();
+            modalCloseBtn.focus();
+        }
+
+        function closeProjectModal() {
+            if (!modalEl) return;
+            modalEl.classList.remove('modal-open', 'opacity-100');
+            modalEl.classList.add('opacity-0');
+            setTimeout(() => {
+                modalEl.classList.add('invisible');
+                document.body.classList.remove('overflow-hidden');
+            }, 220);
+        }
+
+        if (modalBackdrop) modalBackdrop.addEventListener('click', closeProjectModal);
+        if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeProjectModal);
+        if (modalCloseFooter) modalCloseFooter.addEventListener('click', closeProjectModal);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modalEl && modalEl.classList.contains('modal-open')) {
+                closeProjectModal();
+            }
+        });
+
+        /* =====================================================================
+           6. TAB KEAHLIAN TEKNIS INTERAKTIF (KLIK & HOVER SOROT)
+           ===================================================================== */
+        const skillsPanel = document.getElementById('skills-panel');
+        const skillTabBtns = document.querySelectorAll('.skill-tab-btn');
+        let activeSkillTab = 'automation';
+
+        function renderSkillsTab(key) {
+            const data = SKILLS_DATA[key];
+            if (!data || !skillsPanel) return;
+
+            const itemsHtml = data.items.map(item => `
+                <div class="rounded-2xl bg-deepSlate/85 border border-slate-700/70 hover:border-electricCyan/50 transition-all p-5 space-y-3 group">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-darkCard border border-slate-700 group-hover:border-electricCyan/50 flex items-center justify-center shrink-0 transition-colors">
+                                <i data-lucide="${item.icon}" class="w-4 h-4 text-electricCyan"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h4 class="text-sm font-bold text-softWhite leading-snug">${item.name}</h4>
+                                <span class="font-mono text-[10px] text-amberSignal uppercase tracking-wider">${item.level}</span>
+                            </div>
+                        </div>
+                        <span class="font-mono text-xs text-electricCyan font-semibold shrink-0">${item.percent}%</span>
+                    </div>
+                    <p class="text-xs text-lightGray leading-relaxed">${item.desc}</p>
+                    <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                        <div class="h-full rounded-full bg-gradient-to-r from-electricCyan to-emerald-400 transition-all duration-700" style="width: ${item.percent}%"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            skillsPanel.innerHTML = `
+                <div class="tab-panel-animate space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-700/70">
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-bold text-softWhite">${data.title}</h3>
+                            <p class="text-xs sm:text-sm text-lightGray mt-1 max-w-3xl leading-relaxed">${data.subtitle}</p>
+                        </div>
+                        <span class="font-mono text-[11px] px-3 py-1.5 rounded-lg bg-electricCyan/10 text-electricCyan border border-electricCyan/30 self-start sm:self-center shrink-0">
+                            ${data.badge}
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        ${itemsHtml}
+                    </div>
+                </div>
+            `;
+
+            refreshIcons();
+        }
+
+        function setActiveSkillTab(target) {
+            if (target === activeSkillTab && skillsPanel && skillsPanel.innerHTML.trim() !== '') return;
+            activeSkillTab = target;
+
+            skillTabBtns.forEach(btn => {
+                const isSelected = btn.dataset.skillTab === target;
+                btn.setAttribute('aria-selected', String(isSelected));
+                btn.classList.toggle('border-electricCyan', isSelected);
+                btn.classList.toggle('bg-darkCard', isSelected);
+                btn.classList.toggle('shadow-lg', isSelected);
+                btn.classList.toggle('shadow-electricCyan/10', isSelected);
+
+                btn.classList.toggle('border-slate-700/80', !isSelected);
+                btn.classList.toggle('bg-darkCard/60', !isSelected);
+
+                const iconBox = btn.querySelector('.tab-icon-box');
+                const icon = btn.querySelector('i');
+
+                if (iconBox) {
+                    iconBox.classList.toggle('bg-electricCyan/15', isSelected);
+                    iconBox.classList.toggle('border-electricCyan/40', isSelected);
+                    iconBox.classList.toggle('bg-slate-800', !isSelected);
+                    iconBox.classList.toggle('border-slate-700', !isSelected);
+                }
+                if (icon) {
+                    icon.classList.toggle('text-electricCyan', isSelected);
+                    icon.classList.toggle('text-lightGray', !isSelected);
+                }
+            });
+
+            renderSkillsTab(target);
+        }
+
+        skillTabBtns.forEach(btn => {
+            btn.addEventListener('click', () => setActiveSkillTab(btn.dataset.skillTab));
+            /* Mendukung sorotan & pratinjau cepat saat kursor diarahkan (desktop) */
+            btn.addEventListener('mouseenter', () => {
+                if (window.matchMedia('(hover: hover)').matches) {
+                    setActiveSkillTab(btn.dataset.skillTab);
+                }
+            });
+        });
+
+        /* =====================================================================
+           7. SIMULATOR INTERLOCK HMI/PLC MINI (FWD / REV / STAR-DELTA)
+           ===================================================================== */
+        let motorState = 'STOP'; // 'STOP' | 'FWD' | 'REV'
+        let starDeltaTimer = null;
+
+        const ledFwd = document.getElementById('led-fwd');
+        const ledRev = document.getElementById('led-rev');
+        const ledInterlock = document.getElementById('led-interlock');
+        const simPhaseBadge = document.getElementById('sim-phase-badge');
+        const simStatusText = document.getElementById('sim-status-text');
+
+        function clearStarDeltaTimer() {
+            if (starDeltaTimer) {
+                clearTimeout(starDeltaTimer);
+                starDeltaTimer = null;
+            }
+        }
+
+        function setSimLEDs(fwd, rev, interlockWarn = false) {
+            if (!ledFwd || !ledRev || !ledInterlock) return;
+            ledFwd.className = `w-3.5 h-3.5 rounded-full mx-auto mb-1.5 transition-all ${
+                fwd ? 'bg-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.9)]' : 'bg-slate-700'
+            }`;
+            ledRev.className = `w-3.5 h-3.5 rounded-full mx-auto mb-1.5 transition-all ${
+                rev ? 'bg-amberSignal shadow-[0_0_12px_rgba(245,158,11,0.9)]' : 'bg-slate-700'
+            }`;
+            ledInterlock.className = `w-3.5 h-3.5 rounded-full mx-auto mb-1.5 transition-all ${
+                interlockWarn
+                    ? 'bg-rose-500 shadow-[0_0_12px_rgba(244,63,94,0.9)] led-amber-flash'
+                    : (fwd || rev)
+                        ? 'bg-electricCyan shadow-[0_0_10px_rgba(6,182,212,0.8)]'
+                        : 'bg-slate-700'
+            }`;
+        }
+
+        const btnSimFwd = document.getElementById('btn-sim-fwd');
+        const btnSimRev = document.getElementById('btn-sim-rev');
+        const btnSimStop = document.getElementById('btn-sim-stop');
+
+        if (btnSimFwd) {
+            btnSimFwd.addEventListener('click', () => {
+                if (motorState === 'REV') {
+                    setSimLEDs(false, true, true);
+                    simStatusText.textContent = 'INTERLOCK AKTIF! Tekan STOP sebelum membalik ke FWD.';
+                    return;
+                }
+                if (motorState === 'FWD') return;
+                clearStarDeltaTimer();
+                motorState = 'FWD';
+                setSimLEDs(true, false, false);
+                simPhaseBadge.textContent = 'FWD • STAR (Y)';
+                simPhaseBadge.className = 'font-mono text-[10px] px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 shrink-0';
+                simStatusText.textContent = 'Motor mulai maju (Star). Menuju Delta dalam 2 dtk...';
+
+                starDeltaTimer = setTimeout(() => {
+                    if (motorState === 'FWD') {
+                        simPhaseBadge.textContent = 'FWD • DELTA (Δ)';
+                        simStatusText.textContent = 'Berjalan normal FORWARD (Delta). REV terkunci interlock.';
+                    }
+                }, 2000);
+            });
+        }
+
+        if (btnSimRev) {
+            btnSimRev.addEventListener('click', () => {
+                if (motorState === 'FWD') {
+                    setSimLEDs(true, false, true);
+                    simStatusText.textContent = 'INTERLOCK AKTIF! Tekan STOP sebelum membalik ke REV.';
+                    return;
+                }
+                if (motorState === 'REV') return;
+                clearStarDeltaTimer();
+                motorState = 'REV';
+                setSimLEDs(false, true, false);
+                simPhaseBadge.textContent = 'REV • STAR (Y)';
+                simPhaseBadge.className = 'font-mono text-[10px] px-2.5 py-1 rounded-md bg-amberSignal/15 text-amberSignal border border-amberSignal/40 shrink-0';
+                simStatusText.textContent = 'Motor mulai mundur (Star). Menuju Delta dalam 2 dtk...';
+
+                starDeltaTimer = setTimeout(() => {
+                    if (motorState === 'REV') {
+                        simPhaseBadge.textContent = 'REV • DELTA (Δ)';
+                        simStatusText.textContent = 'Berjalan normal REVERSE (Delta). FWD terkunci interlock.';
+                    }
+                }, 2000);
+            });
+        }
+
+        if (btnSimStop) {
+            btnSimStop.addEventListener('click', () => {
+                clearStarDeltaTimer();
+                motorState = 'STOP';
+                setSimLEDs(false, false, false);
+                simPhaseBadge.textContent = 'MODE: IDLE';
+                simPhaseBadge.className = 'font-mono text-[10px] px-2.5 py-1 rounded-md bg-slate-800 text-lightGray border border-slate-700 shrink-0';
+                simStatusText.textContent = 'Motor berhenti aman. Silakan pilih arah FWD atau REV.';
+            });
+        }
+
+        /* =====================================================================
+           8. MENU MOBILE, SALIN EMAIL (TOAST), SCROLL REVEAL & SCROLL SPY
+           ===================================================================== */
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconOpen = document.getElementById('menu-icon-open');
+        const menuIconClose = document.getElementById('menu-icon-close');
+
+        function toggleMobileMenu(forceClose = false) {
+            if (!mobileMenu || !mobileMenuBtn) return;
+            const isOpen = !mobileMenu.classList.contains('hidden');
+            const nextOpen = forceClose ? false : !isOpen;
+            mobileMenu.classList.toggle('hidden', !nextOpen);
+            if (menuIconOpen) menuIconOpen.classList.toggle('hidden', nextOpen);
+            if (menuIconClose) menuIconClose.classList.toggle('hidden', !nextOpen);
+            mobileMenuBtn.setAttribute('aria-expanded', String(nextOpen));
+        }
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+        }
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => toggleMobileMenu(true));
+        });
+
+        /* Fungsi Toast Notification (tanpa alert) */
+        let toastTimeout = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            if (!toast || !msgEl) return;
+
+            msgEl.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2600);
+        }
+
+        /* Salin Email menggunakan document.execCommand('copy') agar kompatibel luas */
+        const copyEmailBtn = document.getElementById('copy-email-btn');
+        if (copyEmailBtn) {
+            copyEmailBtn.addEventListener('click', () => {
+                const emailText = document.getElementById('contact-email-text').textContent.trim();
+                try {
+                    const tempInput = document.createElement('textarea');
+                    tempInput.value = emailText;
+                    tempInput.setAttribute('readonly', '');
+                    tempInput.style.position = 'fixed';
+                    tempInput.style.opacity = '0';
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tempInput);
+                    showToast(`Email "${emailText}" berhasil disalin!`);
+                } catch (err) {
+                    showToast('Gagal menyalin email secara otomatis.');
+                }
+            });
+        }
+
+        /* Scroll Reveal menggunakan IntersectionObserver + fallback aman */
+        function revealVisibleElements() {
+            const revealEls = document.querySelectorAll('.reveal:not(.is-visible)');
+            revealEls.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight + 80) {
+                    el.classList.add('is-visible');
+                }
+            });
+        }
+
+        function initScrollReveal() {
+            const revealEls = document.querySelectorAll('.reveal');
+            if (!('IntersectionObserver' in window)) {
+                revealEls.forEach(el => el.classList.add('is-visible'));
+                return;
+            }
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+
+            revealEls.forEach(el => observer.observe(el));
+
+            /* Pastikan elemen yang sudah tampak di layar langsung tampil */
+            revealVisibleElements();
+        }
+
+        /* Efek bayangan header sticky & Active Nav Scroll Spy */
+        const navbar = document.getElementById('navbar');
+        const sections = document.querySelectorAll('main section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            if (navbar) {
+                navbar.classList.toggle('shadow-xl', scrollY > 24);
+                navbar.classList.toggle('border-slate-700/80', scrollY > 24);
+            }
+
+            let currentId = 'beranda';
+            sections.forEach(section => {
+                if (scrollY >= section.offsetTop - 140) {
+                    currentId = section.id;
+                }
+            });
+
+            navLinks.forEach(link => {
+                const isActive = link.getAttribute('href') === `#${currentId}`;
+                link.classList.toggle('text-electricCyan', isActive);
+                link.classList.toggle('bg-slate-800/70', isActive);
+                link.classList.toggle('text-lightGray', !isActive);
+            });
+
+            /* Jaga agar tidak ada elemen terlewat saat scroll cepat */
+            revealVisibleElements();
+        }, { passive: true });
+
+        /* =====================================================================
+           9. INISIALISASI HALAMAN SAAT DOM SIAP
+           ===================================================================== */
+        function initApp() {
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            renderProjects('all');
+            renderSkillsTab('automation');
+            initScrollReveal();
+            refreshIcons();
+
+            /* Fallback keamanan: tampilkan seluruh elemen jika belum terlihat setelah 1.2 detik */
+            setTimeout(() => {
+                revealVisibleElements();
+            }, 1200);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+        window.addEventListener('load', () => {
+            refreshIcons();
+            revealVisibleElements();
+        });
+    </script>
+</body>
+</html>
